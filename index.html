@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InGlance — 60-Word Short News &amp; Audio Briefs for Android</title>
+  <title>InGlance — AI 60-Word Short News &amp; Audio Briefs for Android</title>
   <meta
     name="description"
-    content="Download InGlance on Android for crisp 60-word news summaries and audio briefs across India and the world. iOS coming soon."
+    content="Download InGlance on Android for AI-distilled 60-word news summaries and audio briefs in English, Hindi, and Kannada. No login required."
   />
   <style>
     :root {
@@ -109,7 +109,7 @@
       grid-template-columns: 1.15fr 0.85fr;
       align-items: center;
       gap: 44px;
-      padding: 58px 0 64px;
+      padding: 58px 0 54px;
     }
 
     .pill {
@@ -214,7 +214,7 @@
     }
 
     .platform-note {
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -415,7 +415,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 16px;
-      margin: 12px 0 64px;
+      margin: 12px 0 42px;
     }
 
     .card {
@@ -447,6 +447,50 @@
     .card p {
       color: var(--muted);
       font-size: 0.91rem;
+    }
+
+    /* Early Access / Closed Testing Banner */
+    .beta-box {
+      background: linear-gradient(135deg, rgba(62, 230, 168, 0.1), var(--surface));
+      border: 1px solid rgba(62, 230, 168, 0.28);
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 56px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .beta-box h3 {
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .beta-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    .beta-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--mint);
+      color: var(--mint-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 11px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .beta-cta:hover {
+      transform: translateY(-1px);
     }
 
     footer {
@@ -492,6 +536,7 @@
       </a>
       <nav class="nav-links">
         <a href="#features">Features</a>
+        <a href="#early-access">Early Access</a>
         <a href="/privacy">Privacy Policy</a>
         <a href="mailto:support@inglance.in">Contact</a>
       </nav>
@@ -503,17 +548,17 @@
       <div class="hero-copy">
         <div class="pill">
           <span class="pill-dot"></span>
-          <span>60-WORD NEWS &amp; AUDIO BRIEFS</span>
+          <span>AI 60-WORD NEWS &amp; AUDIO BRIEFS</span>
         </div>
         <h1>Every big story, in <span>60 words</span> at a glance.</h1>
         <p>
-          Swipe through crisp, verified news summaries across India, World,
-          Business, Tech, Politics, Sports, Entertainment, and Science—with instant
-          audio narration and multi-language reading.
+          Swipe through crisp, AI-summarized news briefs in English, हिन्दी, and
+          ಕನ್ನಡ—with instant voice narration, dark-mode reading, and one-tap
+          access to original verified publishers.
         </p>
 
         <div class="store-group">
-          <!-- Replace # with your live Google Play Store link once published -->
+          <!-- Replace # with your Google Play Closed Testing opt-in or Store URL -->
           <a href="#" class="play-badge" aria-label="Get InGlance on Google Play">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M3.6 2.4C3.3 2.7 3.1 3.2 3.1 3.9V20.1C3.1 20.8 3.3 21.3 3.6 21.6L3.7 21.7L12.8 12.6V12.4V12.2L3.7 3.1L3.6 2.4Z" fill="#3EE6A8"/>
@@ -535,7 +580,7 @@
           </div>
         </div>
 
-        <p class="platform-note">Available for Android 8.0+ · Free &amp; lightweight</p>
+        <p class="platform-note">Android 8.0+ · No login required · Dark Mode default</p>
       </div>
 
       <!-- Phone Preview -->
@@ -547,8 +592,8 @@
               <span style="color: var(--mint);">InGlance</span>
               <div class="lang-pills">
                 <span class="active">EN</span>
-                <span>HI</span>
-                <span>KN</span>
+                <span>हिन्दी</span>
+                <span>ಕನ್ನಡ</span>
               </div>
             </div>
 
@@ -562,7 +607,7 @@
                   <i style="height: 16px;"></i>
                   <i style="height: 8px;"></i>
                 </div>
-                <span>60-Second Verified Brief</span>
+                <span>AI 60-Word Verified Brief</span>
               </div>
             </div>
 
@@ -574,13 +619,13 @@
                 across cities and towns.
               </p>
               <div class="story-meta">
-                <span>Tap to read full source ↗</span>
+                <span>Tap to know more at Publisher ↗</span>
                 <span>2m ago</span>
               </div>
               <div class="audio-bar">
                 <div class="audio-left">
                   <span class="play-circle">▶</span>
-                  <span>Listen Brief</span>
+                  <span>Listen</span>
                 </div>
                 <span class="speed-chip">1.25×</span>
               </div>
@@ -591,50 +636,62 @@
     </section>
 
     <section class="topics" aria-label="News categories">
-      <span class="topic-chip">Top Stories</span>
-      <span class="topic-chip">India</span>
-      <span class="topic-chip">World</span>
-      <span class="topic-chip">Business &amp; Markets</span>
-      <span class="topic-chip">Technology</span>
+      <span class="topic-chip">General</span>
+      <span class="topic-chip">Karnataka</span>
       <span class="topic-chip">Politics</span>
+      <span class="topic-chip">Business</span>
+      <span class="topic-chip">Technology</span>
       <span class="topic-chip">Sports</span>
-      <span class="topic-chip">Entertainment</span>
+      <span class="topic-chip">Cinema</span>
       <span class="topic-chip">Science</span>
     </section>
 
     <section id="features" class="grid">
       <article class="card">
-        <div class="card-icon">60s</div>
-        <h3>60-Word Short Cards</h3>
+        <div class="card-icon">AI</div>
+        <h3>AI 60-Word Briefs</h3>
         <p>
-          Swipe vertically through crisp, distraction-free summaries and open the
-          original publisher article in one tap.
+          Every story is distilled into a complete 60-word summary with zero
+          clickbait—and a direct link to read the full original report.
         </p>
       </article>
       <article class="card">
-        <div class="card-icon">A/अ</div>
-        <h3>Multi-Language Feed</h3>
+        <div class="card-icon">A/ಕ</div>
+        <h3>English, हिन्दी &amp; ಕನ್ನಡ</h3>
         <p>
-          Switch reading languages anytime across English, Hindi, and regional
-          Indian languages—tailored to your chosen topics.
+          Switch seamlessly between English, Hindi, and Kannada anytime, with
+          personalized topic filters and an eye-friendly Dark Mode.
         </p>
       </article>
       <article class="card">
         <div class="card-icon">▶</div>
-        <h3>Instant Audio Narration</h3>
+        <h3>Hands-Free Audio Briefs</h3>
         <p>
-          Listen hands-free while commuting or working with built-in voice briefs
-          and 1.0×, 1.25×, and 1.5× speed controls.
+          Tap Listen to hear headlines and summaries read aloud while commuting
+          or working, complete with 1.0×, 1.25×, and 1.5× speed controls.
         </p>
       </article>
       <article class="card">
-        <div class="card-icon">★</div>
-        <h3>Bookmarks &amp; Offline Read</h3>
+        <div class="card-icon">↗</div>
+        <h3>Offline Bookmarks &amp; Share Cards</h3>
         <p>
-          Save important stories locally on your device to revisit anytime, even
-          on low or intermittent mobile connections.
+          Start reading instantly without creating an account, save stories
+          offline, and share clean branded news cards in one tap.
         </p>
       </article>
+    </section>
+
+    <section id="early-access" class="beta-box">
+      <div>
+        <h3>Join Android Early Access (Closed Testing)</h3>
+        <p>
+          Testing InGlance on Google Play? Opt in with your Google Play email
+          to install the early-access build and share feedback directly with our team.
+        </p>
+      </div>
+      <a href="mailto:support@inglance.in?subject=InGlance%20Android%20Closed%20Testing" class="beta-cta">
+        Request Tester Invite →
+      </a>
     </section>
 
     <footer>
