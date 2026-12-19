@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InGlance — Read & Listen to India’s News in Kannada, Hindi & English</title>
+  <title>InGlance — India’s News in Kannada, Hindi & English</title>
   <meta
     name="description"
-    content="InGlance distills verified regional and national reporting into crisp AI news briefs with one-tap voice narration in Kannada, Hindi, and English."
+    content="InGlance distills verified regional and national reporting into crisp AI news briefs in Kannada, Hindi, and English."
   />
-  <meta property="og:title" content="InGlance — News at a Glance, Ready to Listen" />
+  <meta property="og:title" content="InGlance — News at a Glance" />
   <meta
     property="og:description"
-    content="Swipe or listen hands-free in Kannada, Hindi & English at 1x, 1.25x, or 1.5x speed. Zero clutter, direct publisher attribution."
+    content="Read crisp AI news briefs in Kannada, Hindi & English. Zero clutter, direct publisher attribution."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://inglance.in" />
@@ -369,47 +369,40 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 12px;
       background: #101619;
       border: 1px solid var(--border);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       gap: 8px;
     }
 
-    .card-controls {
+    .card-source-link:hover {
+      border-color: var(--mint);
+    }
+
+    .card-nav-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 8px;
-      padding: 8px 10px;
-      border-radius: 999px;
-      background: #101619;
-      border: 1px solid var(--border);
     }
 
-    .listen-btn {
-      background: var(--mint);
-      color: #082017;
-      border: none;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .speed-btn,
     .nav-story-btn {
-      background: transparent;
+      background: #101619;
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.76rem;
+      padding: 6px 12px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .nav-story-btn:hover {
+      border-color: var(--mint);
+      color: var(--mint);
     }
 
     /* Sections */
@@ -516,11 +509,6 @@
       transform: translateY(-2px);
     }
 
-    .news-card.is-playing {
-      border-color: var(--mint);
-      box-shadow: 0 0 0 1px rgba(62, 230, 168, 0.35);
-    }
-
     .news-thumb {
       width: 100%;
       height: 186px;
@@ -563,6 +551,7 @@
     .news-time {
       color: var(--muted);
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .news-headline {
@@ -581,40 +570,33 @@
     }
 
     .news-card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
       padding: 12px 18px 16px;
       border-top: 1px solid var(--border);
       background: rgba(11, 15, 17, 0.35);
     }
 
-    .news-audio-btn {
-      background: var(--mint);
-      color: #082017;
-      border: none;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .news-source-btn {
-      font-size: 0.8rem;
+    .news-source-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--text);
-      padding: 7px 12px;
-      border-radius: 999px;
+      padding: 10px 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: #101619;
-      white-space: nowrap;
     }
 
-    .news-source-btn:hover {
+    .news-source-banner:hover {
       border-color: var(--mint);
+    }
+
+    .news-source-banner strong {
       color: var(--mint);
+      font-weight: 800;
     }
 
     .feed-footer-actions {
@@ -803,7 +785,7 @@
       </a>
       <nav class="nav-links">
         <a href="#live-feed">Live News</a>
-        <a href="#live-demo">Audio Preview</a>
+        <a href="#live-demo">Card Preview</a>
         <a href="#why-inglance">Why InGlance</a>
         <a href="#publishers">Sources</a>
         <a href="#download">Download</a>
@@ -818,11 +800,11 @@
         <div>
           <div class="pill-tag">
             <span class="dot"></span>
-            <span>ಕನ್ನಡ · हिन्दी · English — Read or Listen</span>
+            <span>ಕನ್ನಡ · हिन्दी · English — Crisp News Briefs</span>
           </div>
-          <h1>India’s News, Ready to <span>Read or Listen</span> in Seconds.</h1>
+          <h1>India’s News, Ready to <span>Read in Seconds</span>.</h1>
           <p class="hero-sub">
-            InGlance distills verified regional and national reporting into crisp AI news briefs with built-in voice narration at 1x, 1.25x, and 1.5x speeds. Zero clutter, zero paywalls, direct publisher attribution.
+            InGlance distills verified regional and national reporting into crisp AI news briefs across Kannada, Hindi, and English. Zero clutter, zero paywalls, direct publisher attribution.
           </p>
           <div class="hero-actions">
             <a
@@ -840,7 +822,7 @@
           </div>
           <div class="trust-strip">
             <span><strong>3 Languages</strong> Native Feeds</span>
-            <span><strong>1.0x – 1.5x</strong> Hands-Free Audio</span>
+            <span><strong>Full Briefs</strong> Unclipped Cards</span>
             <span><strong>100% Free</strong> Direct Source Links</span>
           </div>
         </div>
@@ -879,19 +861,13 @@
                     rel="noopener noreferrer"
                     class="card-source-link"
                   >
-                    <span>Tap to know more at <strong id="cardPublisher" style="color:var(--mint);">Publisher</strong></span>
+                    <span>Tap to know more <strong id="cardPublisher" style="color:var(--mint);">InGlance</strong></span>
                     <span style="color:var(--mint);">↗</span>
                   </a>
 
-                  <div class="card-controls">
-                    <div style="display:flex;align-items:center;gap:6px;">
-                      <button class="listen-btn" id="listenBtn" onclick="toggleHeroAudio()">▶ Listen</button>
-                      <button class="speed-btn" id="speedBtn" onclick="cycleSpeed()">1x</button>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:6px;">
-                      <button class="nav-story-btn" onclick="prevStory()" aria-label="Previous story">↑ Prev</button>
-                      <button class="nav-story-btn" onclick="nextStory()" aria-label="Next story">↓ Next</button>
-                    </div>
+                  <div class="card-nav-row">
+                    <button class="nav-story-btn" onclick="prevStory()" aria-label="Previous story">↑ Prev</button>
+                    <button class="nav-story-btn" onclick="nextStory()" aria-label="Next story">↓ Next</button>
                   </div>
                 </div>
               </div>
@@ -909,7 +885,7 @@
             <div class="section-kicker">Live Web Edition</div>
             <h2>Read Full Briefs on inglance.in</h2>
             <p class="section-desc">
-              Browse every AI-summarized story from D1 without truncation, filter by beat, or listen directly in your browser.
+              Browse every AI-summarized story from D1 without truncation, filter by beat, and jump straight to the source publisher.
             </p>
           </div>
           <div class="lang-tabs" aria-label="Feed language switcher">
@@ -961,10 +937,10 @@
 
         <div class="features-grid">
           <div class="feature-card">
-            <div class="feature-icon">🔊</div>
-            <h3>Commute Audio Mode</h3>
+            <div class="feature-icon">⚡</div>
+            <h3>60-Word Clarity</h3>
             <p>
-              Tap Listen on any card to hear headlines and briefs read aloud in Kannada, Hindi, or English at 1.0x, 1.25x, or 1.5x speed while walking or driving.
+              Every story distills key facts, context, and outcomes into a clean brief so you can catch up in seconds.
             </p>
           </div>
 
@@ -1020,7 +996,7 @@
         <div class="download-card">
           <div>
             <div class="section-kicker">Available on Android</div>
-            <h2>Read Less Noise. Hear What Matters.</h2>
+            <h2>Read Less Noise. Catch What Matters.</h2>
             <p class="section-desc" style="margin-bottom:22px;">
               Install InGlance on Android for instant breaking-news alerts, offline bookmarks, and dark-mode reading comfort.
             </p>
@@ -1060,7 +1036,7 @@
   <div class="mobile-sticky-bar">
     <div>
       <div style="font-weight:800;font-size:0.88rem;">InGlance App</div>
-      <div style="font-size:0.74rem;color:var(--muted);">Kannada · Hindi · English Audio</div>
+      <div style="font-size:0.74rem;color:var(--muted);">Kannada · Hindi · English</div>
     </div>
     <a
       href="https://play.google.com/store/apps/details?id=in.inglance.app"
@@ -1079,8 +1055,8 @@
         {
           id: "fallback-kn-1",
           category: "KARNATAKA",
-          headline: "ಕನ್ನಡ, ಹಿಂದಿ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ತಾಜಾ ಸುದ್ದಿಗಳನ್ನು ಓದಿ ಮತ್ತು ಆಲಿಸಿ",
-          summary: "InGlance ನಿಮಗೆ ಕರ್ನಾಟಕ ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ಸುದ್ದಿಗಳನ್ನು ಸಂಕ್ಷಿಪ್ತ ರೂಪದಲ್ಲಿ ನೀಡುತ್ತದೆ. ಪ್ರತಿ ಕಾರ್ಡ್‌ನಲ್ಲಿ 1x, 1.25x ಮತ್ತು 1.5x ವೇಗದ ಧ್ವನಿ ನಿರೂಪಣೆ ಸೌಲಭ್ಯವಿದೆ.",
+          headline: "ಕನ್ನಡ, ಹಿಂದಿ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ತಾಜಾ ಸುದ್ದಿಗಳನ್ನು ಓದಿ",
+          summary: "InGlance ನಿಮಗೆ ಕರ್ನಾಟಕ ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ಸುದ್ದಿಗಳನ್ನು ಸಂಕ್ಷಿಪ್ತ ರೂಪದಲ್ಲಿ ನೀಡುತ್ತದೆ. ಪ್ರತಿ ಕಾರ್ಡ್‌ನಲ್ಲಿ ಮೂಲ ಸುದ್ದಿ ತಾಣಕ್ಕೆ ನೇರ ಲಿಂಕ್ ಲಭ್ಯವಿದೆ.",
           sourceName: "InGlance",
           articleUrl: "https://inglance.in",
           imageUrl: "",
@@ -1091,8 +1067,8 @@
         {
           id: "fallback-hi-1",
           category: "GENERAL",
-          headline: "कन्नड़, हिंदी और अंग्रेज़ी में ताज़ा खबरें पढ़ें और सुनें",
-          summary: "InGlance आपको देश और राज्यों की प्रमुख खबरें संक्षिप्त रूप में देता है। हर कार्ड में 1x, 1.25x और 1.5x स्पीड के साथ ऑडियो सुनने की सुविधा है।",
+          headline: "कन्नड़, हिंदी और अंग्रेज़ी में ताज़ा खबरें पढ़ें",
+          summary: "InGlance आपको देश और राज्यों की प्रमुख खबरें संक्षिप्त रूप में देता है। हर कार्ड में मूल स्रोत तक जाने का सीधा लिंक है।",
           sourceName: "InGlance",
           articleUrl: "https://inglance.in",
           imageUrl: "",
@@ -1103,8 +1079,8 @@
         {
           id: "fallback-en-1",
           category: "TECHNOLOGY",
-          headline: "Read & Listen to India’s Top News Briefs in Seconds",
-          summary: "InGlance distills verified reporting across Politics, Business, Tech, Cinema, and Sports with built-in voice narration and direct links to original publishers.",
+          headline: "Read India’s Top News Briefs in Seconds",
+          summary: "InGlance distills verified reporting across Politics, Business, Tech, Cinema, and Sports with direct links to original publishers.",
           sourceName: "InGlance",
           articleUrl: "https://inglance.in",
           imageUrl: "",
@@ -1120,8 +1096,6 @@
     let hasMore = false;
     let isLoadingFeed = false;
     let currentIndex = 0;
-    let speechSpeed = 1.0;
-    let speakingStoryId = null;
 
     function safeUrl(raw) {
       const trimmed = String(raw || "").trim();
@@ -1138,37 +1112,14 @@
       return `${Math.floor(diffHrs / 24)}d ago`;
     }
 
-    function stopAudio() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      speakingStoryId = null;
-      syncAudioButtons();
-    }
-
-    function syncAudioButtons() {
-      const heroBtn = document.getElementById("listenBtn");
-      const currentItem = stories[currentIndex];
-      const heroPlaying = currentItem && speakingStoryId === currentItem.id;
-      if (heroBtn) {
-        heroBtn.textContent = heroPlaying ? "⏸ Pause" : "▶ Listen";
-      }
-
-      document.querySelectorAll("[data-audio-id]").forEach((btn) => {
-        const id = btn.getAttribute("data-audio-id");
-        const isPlaying = id === speakingStoryId;
-        btn.textContent = isPlaying ? "⏸ Pause" : "▶ Listen";
-        btn.closest(".news-card")?.classList.toggle("is-playing", isPlaying);
-      });
-    }
-
     function renderHeroStory() {
       const item = stories[currentIndex] || FALLBACK_STORIES[currentLang][0];
+      const publisher = item.sourceName || "Original Publisher";
       document.getElementById("storyCounter").textContent = `${Math.min(currentIndex + 1, stories.length)} / ${stories.length}`;
       document.getElementById("cardCategory").textContent = (item.category || "GENERAL").toUpperCase();
       document.getElementById("cardHeadline").textContent = item.headline;
       document.getElementById("cardSummary").textContent = item.summary;
-      document.getElementById("cardPublisher").textContent = item.sourceName || "Original Publisher";
+      document.getElementById("cardPublisher").textContent = publisher;
 
       const sourceLink = document.getElementById("cardSourceLink");
       sourceLink.href = safeUrl(item.articleUrl) || "https://inglance.in";
@@ -1190,7 +1141,6 @@
       } else {
         mediaHost.innerHTML = `<div class="card-fallback-banner"><span class="brand-badge">IG</span><strong style="font-size:0.9rem;">InGlance</strong></div>`;
       }
-      syncAudioButtons();
     }
 
     function renderFeedGrid(append = false) {
@@ -1207,8 +1157,7 @@
       const startIdx = append ? grid.children.length : 0;
       const sliceToRender = stories.slice(startIdx);
 
-      sliceToRender.forEach((item, offset) => {
-        const idx = startIdx + offset;
+      sliceToRender.forEach((item) => {
         const card = document.createElement("article");
         card.className = "news-card";
 
@@ -1259,27 +1208,30 @@
         const footer = document.createElement("div");
         footer.className = "news-card-footer";
 
-        const audioBtn = document.createElement("button");
-        audioBtn.className = "news-audio-btn";
-        audioBtn.setAttribute("data-audio-id", item.id || String(idx));
-        audioBtn.textContent = "▶ Listen";
-        audioBtn.onclick = () => toggleStoryAudio(item);
-
         const sourceLink = document.createElement("a");
-        sourceLink.className = "news-source-btn";
+        sourceLink.className = "news-source-banner";
         sourceLink.href = safeUrl(item.articleUrl) || "https://inglance.in";
         sourceLink.target = "_blank";
         sourceLink.rel = "noopener noreferrer";
-        sourceLink.textContent = "Read Source ↗";
 
-        footer.append(audioBtn, sourceLink);
+        const label = document.createElement("span");
+        label.append("Tap to know more ");
+        const sourceStrong = document.createElement("strong");
+        sourceStrong.textContent = item.sourceName || "Original Publisher";
+        label.appendChild(sourceStrong);
+
+        const arrow = document.createElement("span");
+        arrow.style.color = "var(--mint)";
+        arrow.textContent = "↗";
+
+        sourceLink.append(label, arrow);
+        footer.appendChild(sourceLink);
         card.append(body, footer);
         grid.appendChild(card);
       });
 
       const loadMoreBtn = document.getElementById("loadMoreBtn");
       loadMoreBtn.style.display = hasMore ? "inline-flex" : "none";
-      syncAudioButtons();
     }
 
     async function fetchFeed({ append = false } = {}) {
@@ -1335,7 +1287,6 @@
     }
 
     async function switchLang(lang) {
-      stopAudio();
       currentLang = lang;
       currentIndex = 0;
       nextCursor = null;
@@ -1349,7 +1300,6 @@
     }
 
     async function switchCategory(category) {
-      stopAudio();
       currentCategory = category;
       nextCursor = null;
       hasMore = false;
@@ -1366,54 +1316,13 @@
     }
 
     function nextStory() {
-      stopAudio();
       currentIndex = (currentIndex + 1) % stories.length;
       renderHeroStory();
     }
 
     function prevStory() {
-      stopAudio();
       currentIndex = (currentIndex - 1 + stories.length) % stories.length;
       renderHeroStory();
-    }
-
-    function cycleSpeed() {
-      speechSpeed = speechSpeed === 1.0 ? 1.25 : speechSpeed === 1.25 ? 1.5 : 1.0;
-      document.getElementById("speedBtn").textContent = `${speechSpeed}x`;
-      if (speakingStoryId) {
-        const active = stories.find((s) => s.id === speakingStoryId);
-        stopAudio();
-        if (active) toggleStoryAudio(active);
-      }
-    }
-
-    function toggleStoryAudio(item) {
-      if (!item) return;
-      if (!("speechSynthesis" in window)) {
-        alert("Audio narration works in Chrome, Edge, and Safari.");
-        return;
-      }
-
-      if (speakingStoryId === item.id) {
-        stopAudio();
-        return;
-      }
-
-      stopAudio();
-      const utterance = new SpeechSynthesisUtterance(`${item.headline}. ${item.summary}`);
-      utterance.lang = currentLang === "kn" ? "kn-IN" : currentLang === "hi" ? "hi-IN" : "en-IN";
-      utterance.rate = speechSpeed;
-      utterance.onend = () => stopAudio();
-      utterance.onerror = () => stopAudio();
-
-      speakingStoryId = item.id;
-      syncAudioButtons();
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function toggleHeroAudio() {
-      const item = stories[currentIndex];
-      toggleStoryAudio(item);
     }
 
     switchLang("kn");
