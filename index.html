@@ -653,23 +653,6 @@
       color: var(--muted);
     }
 
-    /* Publisher Attribution Band */
-    .publishers-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .pub-chip {
-      padding: 9px 15px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
     /* Download & QR Box */
     .download-card {
       background: linear-gradient(135deg, #142220 0%, #151d20 60%);
@@ -787,7 +770,7 @@
         <a href="#live-feed">Live News</a>
         <a href="#live-demo">Card Preview</a>
         <a href="#why-inglance">Why InGlance</a>
-        <a href="#publishers">Sources</a>
+        <a href="#publishers">Attribution</a>
         <a href="#download">Download</a>
       </nav>
       <a href="#download" class="nav-cta">Get Android App</a>
@@ -938,7 +921,7 @@
         <div class="features-grid">
           <div class="feature-card">
             <div class="feature-icon">⚡</div>
-            <h3>60-Word Clarity</h3>
+            <h3>Crisp Briefs</h3>
             <p>
               Every story distills key facts, context, and outcomes into a clean brief so you can catch up in seconds.
             </p>
@@ -968,25 +951,11 @@
         <div class="section-head">
           <div class="section-head-copy">
             <div class="section-kicker">Transparent Attribution</div>
-            <h2>Curated From Trusted Regional & National Publishers</h2>
+            <h2>Source Credit on Every Single Brief</h2>
             <p class="section-desc">
-              Every InGlance brief credits the original newsroom and links directly to the full article with one tap.
+              InGlance aggregates publicly available RSS reporting and credits the originating publisher on every card with a direct link to the full story—never claiming official endorsement or partnership.
             </p>
           </div>
-        </div>
-
-        <div class="publishers-wrap">
-          <span class="pub-chip">OneIndia Kannada</span>
-          <span class="pub-chip">Prajavani</span>
-          <span class="pub-chip">TV9 Kannada</span>
-          <span class="pub-chip">Vijay Karnataka</span>
-          <span class="pub-chip">Udayavani</span>
-          <span class="pub-chip">The Hindu</span>
-          <span class="pub-chip">Indian Express</span>
-          <span class="pub-chip">NDTV</span>
-          <span class="pub-chip">Aaj Tak</span>
-          <span class="pub-chip">Amar Ujala</span>
-          <span class="pub-chip">Dainik Bhaskar</span>
         </div>
       </div>
     </section>
@@ -1028,7 +997,7 @@
       <div class="footer-links">
         <a href="/privacy-policy">Privacy Policy</a>
         <a href="/terms">Terms of Use</a>
-        <a href="mailto:support@inglance.in">Contact</a>
+        <a href="mailto:support@inglance.in">Contact &amp; Takedown</a>
       </div>
     </div>
   </footer>
@@ -1103,6 +1072,22 @@
       return /^https:\/\/[^\s"'<>]+/i.test(upgraded) ? upgraded : "";
     }
 
+    function resolveSourceLabel(item) {
+      const cleaned = String(item?.sourceName || "").trim();
+      if (cleaned && cleaned.toLowerCase() !== "inglance") {
+        return cleaned;
+      }
+      const url = safeUrl(item?.articleUrl);
+      if (url) {
+        try {
+          return new URL(url).hostname.replace(/^www\./i, "");
+        } catch {
+          // Ignore malformed URL
+        }
+      }
+      return "Original Publisher";
+    }
+
     function formatRelativeTime(ts) {
       const diffMins = Math.max(0, Math.floor((Date.now() - Number(ts || 0)) / 60000));
       if (diffMins < 1) return "Just now";
@@ -1114,7 +1099,7 @@
 
     function renderHeroStory() {
       const item = stories[currentIndex] || FALLBACK_STORIES[currentLang][0];
-      const publisher = item.sourceName || "Original Publisher";
+      const publisher = resolveSourceLabel(item);
       document.getElementById("storyCounter").textContent = `${Math.min(currentIndex + 1, stories.length)} / ${stories.length}`;
       document.getElementById("cardCategory").textContent = (item.category || "GENERAL").toUpperCase();
       document.getElementById("cardHeadline").textContent = item.headline;
@@ -1186,10 +1171,11 @@
         const body = document.createElement("div");
         body.className = "news-card-body";
 
+        const publisher = resolveSourceLabel(item);
         const meta = document.createElement("div");
         meta.className = "news-meta";
         const catSpan = document.createElement("span");
-        catSpan.textContent = `${(item.category || "GENERAL").toUpperCase()} · ${item.sourceName || "InGlance"}`;
+        catSpan.textContent = `${(item.category || "GENERAL").toUpperCase()} · ${publisher}`;
         const timeSpan = document.createElement("span");
         timeSpan.className = "news-time";
         timeSpan.textContent = formatRelativeTime(item.publishedAt);
@@ -1217,7 +1203,7 @@
         const label = document.createElement("span");
         label.append("Tap to know more ");
         const sourceStrong = document.createElement("strong");
-        sourceStrong.textContent = item.sourceName || "Original Publisher";
+        sourceStrong.textContent = publisher;
         label.appendChild(sourceStrong);
 
         const arrow = document.createElement("span");
