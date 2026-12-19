@@ -75,7 +75,7 @@
 
     .container {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -85,9 +85,9 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(14, 19, 21, 0.85);
+      background: rgba(14, 19, 21, 0.88);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(39, 53, 59, 0.7);
+      border-bottom: 1px solid rgba(39, 53, 59, 0.75);
     }
 
     .nav {
@@ -117,6 +117,7 @@
       place-items: center;
       font-weight: 900;
       font-size: 1rem;
+      flex-shrink: 0;
     }
 
     .nav-links {
@@ -139,6 +140,7 @@
       padding: 10px 18px;
       border-radius: 999px;
       transition: transform 0.15s ease;
+      white-space: nowrap;
     }
 
     .nav-cta:hover {
@@ -147,7 +149,7 @@
 
     /* Hero Section */
     .hero {
-      padding: 56px 0 72px;
+      padding: 52px 0 64px;
     }
 
     .hero-grid {
@@ -283,6 +285,7 @@
 
     .lang-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
     }
 
@@ -290,9 +293,9 @@
       background: transparent;
       border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -307,11 +310,12 @@
       font-size: 0.74rem;
       color: var(--muted);
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .card-hero-img {
       width: 100%;
-      height: 172px;
+      height: 176px;
       object-fit: cover;
       background: #101619;
       display: block;
@@ -319,7 +323,7 @@
 
     .card-fallback-banner {
       width: 100%;
-      height: 172px;
+      height: 176px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -350,14 +354,15 @@
     .card-headline {
       font-size: 1.04rem;
       font-weight: 800;
-      line-height: 1.35;
+      line-height: 1.38;
       margin-bottom: 8px;
     }
 
     .card-summary {
       font-size: 0.86rem;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.58;
+      white-space: pre-wrap;
     }
 
     .card-source-link {
@@ -370,6 +375,7 @@
       border: 1px solid var(--border);
       font-size: 0.78rem;
       font-weight: 700;
+      gap: 8px;
     }
 
     .card-controls {
@@ -413,8 +419,16 @@
     }
 
     .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .section-head-copy {
       max-width: 640px;
-      margin-bottom: 36px;
     }
 
     .section-kicker {
@@ -430,7 +444,7 @@
       font-size: clamp(1.6rem, 3vw, 2.25rem);
       font-weight: 900;
       line-height: 1.2;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .section-desc {
@@ -438,6 +452,188 @@
       font-size: 0.98rem;
     }
 
+    /* Live Feed Controls & Grid */
+    .feed-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .category-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      background: #101619;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--mint-dim);
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    .feed-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .news-card:hover {
+      border-color: rgba(62, 230, 168, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .news-card.is-playing {
+      border-color: var(--mint);
+      box-shadow: 0 0 0 1px rgba(62, 230, 168, 0.35);
+    }
+
+    .news-thumb {
+      width: 100%;
+      height: 186px;
+      object-fit: cover;
+      background: #101619;
+      display: block;
+    }
+
+    .news-thumb-fallback {
+      width: 100%;
+      height: 186px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #132220, #161f23);
+      color: var(--mint);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      font-size: 0.9rem;
+    }
+
+    .news-card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--mint);
+    }
+
+    .news-time {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .news-headline {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .news-summary {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.62;
+      white-space: pre-wrap;
+      flex: 1;
+    }
+
+    .news-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border);
+      background: rgba(11, 15, 17, 0.35);
+    }
+
+    .news-audio-btn {
+      background: var(--mint);
+      color: #082017;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .news-source-btn {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #101619;
+      white-space: nowrap;
+    }
+
+    .news-source-btn:hover {
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    .feed-footer-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+    }
+
+    .empty-feed {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    /* Features */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -570,9 +766,16 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
     }
 
+    @media (max-width: 1020px) {
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 900px) {
       .hero-grid,
       .features-grid,
+      .news-grid,
       .download-card {
         grid-template-columns: 1fr;
       }
@@ -599,7 +802,8 @@
         <span>InGlance</span>
       </a>
       <nav class="nav-links">
-        <a href="#live-demo">Live Audio Preview</a>
+        <a href="#live-feed">Live News</a>
+        <a href="#live-demo">Audio Preview</a>
         <a href="#why-inglance">Why InGlance</a>
         <a href="#publishers">Sources</a>
         <a href="#download">Download</a>
@@ -625,13 +829,13 @@
               id="playStoreHeroBtn"
               href="https://play.google.com/store/apps/details?id=in.inglance.app"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               class="btn-primary"
             >
               Get it on Google Play
             </a>
-            <a href="#live-demo" class="btn-secondary">
-              Try Live Audio Preview
+            <a href="#live-feed" class="btn-secondary">
+              Read Live News
             </a>
           </div>
           <div class="trust-strip">
@@ -672,7 +876,7 @@
                     id="cardSourceLink"
                     href="https://inglance.in"
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                     class="card-source-link"
                   >
                     <span>Tap to know more at <strong id="cardPublisher" style="color:var(--mint);">Publisher</strong></span>
@@ -681,7 +885,7 @@
 
                   <div class="card-controls">
                     <div style="display:flex;align-items:center;gap:6px;">
-                      <button class="listen-btn" id="listenBtn" onclick="toggleAudio()">▶ Listen</button>
+                      <button class="listen-btn" id="listenBtn" onclick="toggleHeroAudio()">▶ Listen</button>
                       <button class="speed-btn" id="speedBtn" onclick="cycleSpeed()">1x</button>
                     </div>
                     <div style="display:flex;align-items:center;gap:6px;">
@@ -697,14 +901,62 @@
       </div>
     </section>
 
+    <!-- Full Web News Feed -->
+    <section id="live-feed">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="section-kicker">Live Web Edition</div>
+            <h2>Read Full Briefs on inglance.in</h2>
+            <p class="section-desc">
+              Browse every AI-summarized story from D1 without truncation, filter by beat, or listen directly in your browser.
+            </p>
+          </div>
+          <div class="lang-tabs" aria-label="Feed language switcher">
+            <button class="lang-tab active" data-lang="kn" onclick="switchLang('kn')">ಕನ್ನಡ</button>
+            <button class="lang-tab" data-lang="hi" onclick="switchLang('hi')">हिन्दी</button>
+            <button class="lang-tab" data-lang="en" onclick="switchLang('en')">English</button>
+          </div>
+        </div>
+
+        <div class="feed-toolbar">
+          <div class="category-chips" id="categoryChips">
+            <button class="chip-btn active" data-category="ALL" onclick="switchCategory('ALL')">All</button>
+            <button class="chip-btn" data-category="Karnataka" onclick="switchCategory('Karnataka')">Karnataka</button>
+            <button class="chip-btn" data-category="Politics" onclick="switchCategory('Politics')">Politics</button>
+            <button class="chip-btn" data-category="Business" onclick="switchCategory('Business')">Business</button>
+            <button class="chip-btn" data-category="Technology" onclick="switchCategory('Technology')">Tech</button>
+            <button class="chip-btn" data-category="Cinema" onclick="switchCategory('Cinema')">Cinema</button>
+            <button class="chip-btn" data-category="Sports" onclick="switchCategory('Sports')">Sports</button>
+          </div>
+          <div class="feed-status" id="feedStatus">Loading live stories...</div>
+        </div>
+
+        <div class="news-grid" id="newsGrid"></div>
+
+        <div class="feed-footer-actions">
+          <button
+            class="btn-secondary"
+            id="loadMoreBtn"
+            onclick="loadMoreStories()"
+            style="display:none;"
+          >
+            Load More Stories
+          </button>
+        </div>
+      </div>
+    </section>
+
     <section id="why-inglance">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">Built for Indian Readers</div>
-          <h2>Designed for Commutes, Tea Breaks & Multilingual Clarity</h2>
-          <p class="section-desc">
-            Unlike generic news portals or infinite scroll feeds, InGlance keeps you updated without demanding screen time.
-          </p>
+          <div class="section-head-copy">
+            <div class="section-kicker">Built for Indian Readers</div>
+            <h2>Designed for Commutes, Tea Breaks & Multilingual Clarity</h2>
+            <p class="section-desc">
+              Unlike generic news portals or infinite scroll feeds, InGlance keeps you updated without demanding screen time.
+            </p>
+          </div>
         </div>
 
         <div class="features-grid">
@@ -738,11 +990,13 @@
     <section id="publishers">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">Transparent Attribution</div>
-          <h2>Curated From Trusted Regional & National Publishers</h2>
-          <p class="section-desc">
-            Every InGlance brief credits the original newsroom and links directly to the full article with one tap.
-          </p>
+          <div class="section-head-copy">
+            <div class="section-kicker">Transparent Attribution</div>
+            <h2>Curated From Trusted Regional & National Publishers</h2>
+            <p class="section-desc">
+              Every InGlance brief credits the original newsroom and links directly to the full article with one tap.
+            </p>
+          </div>
         </div>
 
         <div class="publishers-wrap">
@@ -773,7 +1027,7 @@
             <a
               href="https://play.google.com/store/apps/details?id=in.inglance.app"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               class="btn-primary"
             >
               Download on Google Play
@@ -794,7 +1048,7 @@
 
   <footer>
     <div class="container footer-row">
-      <div>© 2026 InGlance (`inglance.in`). All rights reserved.</div>
+      <div>© 2026 InGlance (inglance.in). All rights reserved.</div>
       <div class="footer-links">
         <a href="/privacy-policy">Privacy Policy</a>
         <a href="/terms">Terms of Use</a>
@@ -811,7 +1065,7 @@
     <a
       href="https://play.google.com/store/apps/details?id=in.inglance.app"
       target="_blank"
-      rel="noopener"
+      rel="noopener noreferrer"
       class="nav-cta"
     >
       Install Free
@@ -823,136 +1077,343 @@
     const FALLBACK_STORIES = {
       kn: [
         {
+          id: "fallback-kn-1",
           category: "KARNATAKA",
           headline: "ಕನ್ನಡ, ಹಿಂದಿ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ತಾಜಾ ಸುದ್ದಿಗಳನ್ನು ಓದಿ ಮತ್ತು ಆಲಿಸಿ",
           summary: "InGlance ನಿಮಗೆ ಕರ್ನಾಟಕ ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ಸುದ್ದಿಗಳನ್ನು ಸಂಕ್ಷಿಪ್ತ ರೂಪದಲ್ಲಿ ನೀಡುತ್ತದೆ. ಪ್ರತಿ ಕಾರ್ಡ್‌ನಲ್ಲಿ 1x, 1.25x ಮತ್ತು 1.5x ವೇಗದ ಧ್ವನಿ ನಿರೂಪಣೆ ಸೌಲಭ್ಯವಿದೆ.",
           sourceName: "InGlance",
           articleUrl: "https://inglance.in",
-          imageUrl: ""
+          imageUrl: "",
+          publishedAt: Date.now()
         }
       ],
       hi: [
         {
+          id: "fallback-hi-1",
           category: "GENERAL",
           headline: "कन्नड़, हिंदी और अंग्रेज़ी में ताज़ा खबरें पढ़ें और सुनें",
           summary: "InGlance आपको देश और राज्यों की प्रमुख खबरें संक्षिप्त रूप में देता है। हर कार्ड में 1x, 1.25x और 1.5x स्पीड के साथ ऑडियो सुनने की सुविधा है।",
           sourceName: "InGlance",
           articleUrl: "https://inglance.in",
-          imageUrl: ""
+          imageUrl: "",
+          publishedAt: Date.now()
         }
       ],
       en: [
         {
+          id: "fallback-en-1",
           category: "TECHNOLOGY",
           headline: "Read & Listen to India’s Top News Briefs in Seconds",
           summary: "InGlance distills verified reporting across Politics, Business, Tech, Cinema, and Sports with built-in voice narration and direct links to original publishers.",
           sourceName: "InGlance",
           articleUrl: "https://inglance.in",
-          imageUrl: ""
+          imageUrl: "",
+          publishedAt: Date.now()
         }
       ]
     };
 
     let currentLang = "kn";
+    let currentCategory = "ALL";
     let stories = FALLBACK_STORIES.kn;
+    let nextCursor = null;
+    let hasMore = false;
+    let isLoadingFeed = false;
     let currentIndex = 0;
     let speechSpeed = 1.0;
-    let isSpeaking = false;
+    let speakingStoryId = null;
+
+    function safeUrl(raw) {
+      const trimmed = String(raw || "").trim();
+      const upgraded = trimmed.replace(/^http:\/\//i, "https://");
+      return /^https:\/\/[^\s"'<>]+/i.test(upgraded) ? upgraded : "";
+    }
+
+    function formatRelativeTime(ts) {
+      const diffMins = Math.max(0, Math.floor((Date.now() - Number(ts || 0)) / 60000));
+      if (diffMins < 1) return "Just now";
+      if (diffMins < 60) return `${diffMins}m ago`;
+      const diffHrs = Math.floor(diffMins / 60);
+      if (diffHrs < 24) return `${diffHrs}h ago`;
+      return `${Math.floor(diffHrs / 24)}d ago`;
+    }
 
     function stopAudio() {
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
-      isSpeaking = false;
-      document.getElementById("listenBtn").textContent = "▶ Listen";
+      speakingStoryId = null;
+      syncAudioButtons();
     }
 
-    function renderCurrentStory() {
-      stopAudio();
+    function syncAudioButtons() {
+      const heroBtn = document.getElementById("listenBtn");
+      const currentItem = stories[currentIndex];
+      const heroPlaying = currentItem && speakingStoryId === currentItem.id;
+      if (heroBtn) {
+        heroBtn.textContent = heroPlaying ? "⏸ Pause" : "▶ Listen";
+      }
+
+      document.querySelectorAll("[data-audio-id]").forEach((btn) => {
+        const id = btn.getAttribute("data-audio-id");
+        const isPlaying = id === speakingStoryId;
+        btn.textContent = isPlaying ? "⏸ Pause" : "▶ Listen";
+        btn.closest(".news-card")?.classList.toggle("is-playing", isPlaying);
+      });
+    }
+
+    function renderHeroStory() {
       const item = stories[currentIndex] || FALLBACK_STORIES[currentLang][0];
-      document.getElementById("storyCounter").textContent = `${currentIndex + 1} / ${stories.length}`;
+      document.getElementById("storyCounter").textContent = `${Math.min(currentIndex + 1, stories.length)} / ${stories.length}`;
       document.getElementById("cardCategory").textContent = (item.category || "GENERAL").toUpperCase();
       document.getElementById("cardHeadline").textContent = item.headline;
       document.getElementById("cardSummary").textContent = item.summary;
       document.getElementById("cardPublisher").textContent = item.sourceName || "Original Publisher";
 
       const sourceLink = document.getElementById("cardSourceLink");
-      sourceLink.href = item.articleUrl || "https://inglance.in";
+      sourceLink.href = safeUrl(item.articleUrl) || "https://inglance.in";
 
       const mediaHost = document.getElementById("heroMedia");
-      if (item.imageUrl) {
-        mediaHost.innerHTML = `<img class="card-hero-img" src="${item.imageUrl}" alt="" onerror="this.parentElement.innerHTML='<div class=\\'card-fallback-banner\\'><span class=\\'brand-badge\\'>IG</span><strong style=\\'font-size:0.9rem;\\'>InGlance</strong></div>'" />`;
+      mediaHost.innerHTML = "";
+      const imgUrl = safeUrl(item.imageUrl);
+
+      if (imgUrl) {
+        const img = document.createElement("img");
+        img.className = "card-hero-img";
+        img.src = imgUrl;
+        img.alt = item.headline || "InGlance story";
+        img.referrerPolicy = "no-referrer";
+        img.onerror = () => {
+          mediaHost.innerHTML = `<div class="card-fallback-banner"><span class="brand-badge">IG</span><strong style="font-size:0.9rem;">InGlance</strong></div>`;
+        };
+        mediaHost.appendChild(img);
       } else {
         mediaHost.innerHTML = `<div class="card-fallback-banner"><span class="brand-badge">IG</span><strong style="font-size:0.9rem;">InGlance</strong></div>`;
+      }
+      syncAudioButtons();
+    }
+
+    function renderFeedGrid(append = false) {
+      const grid = document.getElementById("newsGrid");
+      if (!append) {
+        grid.innerHTML = "";
+      }
+
+      if (!stories.length) {
+        grid.innerHTML = `<div class="empty-feed">No stories available for this category right now.</div>`;
+        return;
+      }
+
+      const startIdx = append ? grid.children.length : 0;
+      const sliceToRender = stories.slice(startIdx);
+
+      sliceToRender.forEach((item, offset) => {
+        const idx = startIdx + offset;
+        const card = document.createElement("article");
+        card.className = "news-card";
+
+        const imgUrl = safeUrl(item.imageUrl);
+        if (imgUrl) {
+          const img = document.createElement("img");
+          img.className = "news-thumb";
+          img.src = imgUrl;
+          img.alt = item.headline || "Story image";
+          img.loading = "lazy";
+          img.referrerPolicy = "no-referrer";
+          img.onerror = () => {
+            const fallback = document.createElement("div");
+            fallback.className = "news-thumb-fallback";
+            fallback.textContent = "INGLANCE";
+            img.replaceWith(fallback);
+          };
+          card.appendChild(img);
+        } else {
+          const fallback = document.createElement("div");
+          fallback.className = "news-thumb-fallback";
+          fallback.textContent = "INGLANCE";
+          card.appendChild(fallback);
+        }
+
+        const body = document.createElement("div");
+        body.className = "news-card-body";
+
+        const meta = document.createElement("div");
+        meta.className = "news-meta";
+        const catSpan = document.createElement("span");
+        catSpan.textContent = `${(item.category || "GENERAL").toUpperCase()} · ${item.sourceName || "InGlance"}`;
+        const timeSpan = document.createElement("span");
+        timeSpan.className = "news-time";
+        timeSpan.textContent = formatRelativeTime(item.publishedAt);
+        meta.append(catSpan, timeSpan);
+
+        const h3 = document.createElement("h3");
+        h3.className = "news-headline";
+        h3.textContent = item.headline;
+
+        const summary = document.createElement("p");
+        summary.className = "news-summary";
+        summary.textContent = item.summary;
+
+        body.append(meta, h3, summary);
+
+        const footer = document.createElement("div");
+        footer.className = "news-card-footer";
+
+        const audioBtn = document.createElement("button");
+        audioBtn.className = "news-audio-btn";
+        audioBtn.setAttribute("data-audio-id", item.id || String(idx));
+        audioBtn.textContent = "▶ Listen";
+        audioBtn.onclick = () => toggleStoryAudio(item);
+
+        const sourceLink = document.createElement("a");
+        sourceLink.className = "news-source-btn";
+        sourceLink.href = safeUrl(item.articleUrl) || "https://inglance.in";
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener noreferrer";
+        sourceLink.textContent = "Read Source ↗";
+
+        footer.append(audioBtn, sourceLink);
+        card.append(body, footer);
+        grid.appendChild(card);
+      });
+
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+      loadMoreBtn.style.display = hasMore ? "inline-flex" : "none";
+      syncAudioButtons();
+    }
+
+    async function fetchFeed({ append = false } = {}) {
+      if (isLoadingFeed) return;
+      isLoadingFeed = true;
+
+      const statusEl = document.getElementById("feedStatus");
+      statusEl.textContent = append ? "Loading more stories..." : "Syncing live briefs...";
+
+      const params = new URLSearchParams({
+        lang: currentLang,
+        category: currentCategory,
+        limit: "12"
+      });
+
+      if (append && nextCursor?.beforeTs && nextCursor?.beforeId) {
+        params.set("beforeTs", String(nextCursor.beforeTs));
+        params.set("beforeId", String(nextCursor.beforeId));
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/feed?${params.toString()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const incoming = Array.isArray(data.stories) ? data.stories : [];
+
+        if (append) {
+          const existingIds = new Set(stories.map((s) => s.id));
+          const deduped = incoming.filter((s) => !existingIds.has(s.id));
+          stories = [...stories, ...deduped];
+        } else {
+          stories = incoming.length > 0 ? incoming : FALLBACK_STORIES[currentLang];
+          currentIndex = 0;
+        }
+
+        nextCursor = data.nextCursor || null;
+        hasMore = Boolean(data.hasMore && nextCursor);
+        statusEl.textContent = `${stories.length} ${currentLang.toUpperCase()} briefs · ${currentCategory}`;
+
+        renderHeroStory();
+        renderFeedGrid(append);
+      } catch {
+        if (!append) {
+          stories = FALLBACK_STORIES[currentLang];
+          currentIndex = 0;
+          renderHeroStory();
+          renderFeedGrid(false);
+        }
+        statusEl.textContent = "Showing cached preview (offline or rate-limited)";
+      } finally {
+        isLoadingFeed = false;
       }
     }
 
     async function switchLang(lang) {
+      stopAudio();
       currentLang = lang;
       currentIndex = 0;
+      nextCursor = null;
+      hasMore = false;
+
       document.querySelectorAll(".lang-tab").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === lang);
       });
 
-      stories = FALLBACK_STORIES[lang];
-      renderCurrentStory();
+      await fetchFeed({ append: false });
+    }
 
-      try {
-        const res = await fetch(`${API_BASE}/feed?lang=${lang}&limit=5`);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (Array.isArray(data.stories) && data.stories.length > 0) {
-          stories = data.stories.slice(0, 5);
-          currentIndex = 0;
-          renderCurrentStory();
-        }
-      } catch {
-        // Keep fallback story if offline
-      }
+    async function switchCategory(category) {
+      stopAudio();
+      currentCategory = category;
+      nextCursor = null;
+      hasMore = false;
+
+      document.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.category === category);
+      });
+
+      await fetchFeed({ append: false });
+    }
+
+    async function loadMoreStories() {
+      await fetchFeed({ append: true });
     }
 
     function nextStory() {
+      stopAudio();
       currentIndex = (currentIndex + 1) % stories.length;
-      renderCurrentStory();
+      renderHeroStory();
     }
 
     function prevStory() {
+      stopAudio();
       currentIndex = (currentIndex - 1 + stories.length) % stories.length;
-      renderCurrentStory();
+      renderHeroStory();
     }
 
     function cycleSpeed() {
       speechSpeed = speechSpeed === 1.0 ? 1.25 : speechSpeed === 1.25 ? 1.5 : 1.0;
       document.getElementById("speedBtn").textContent = `${speechSpeed}x`;
-      if (isSpeaking) {
+      if (speakingStoryId) {
+        const active = stories.find((s) => s.id === speakingStoryId);
         stopAudio();
-        toggleAudio();
+        if (active) toggleStoryAudio(active);
       }
     }
 
-    function toggleAudio() {
+    function toggleStoryAudio(item) {
+      if (!item) return;
       if (!("speechSynthesis" in window)) {
-        alert("Audio narration preview works in Chrome, Edge, and Safari.");
+        alert("Audio narration works in Chrome, Edge, and Safari.");
         return;
       }
 
-      if (isSpeaking) {
+      if (speakingStoryId === item.id) {
         stopAudio();
         return;
       }
 
-      const item = stories[currentIndex];
-      if (!item) return;
-
+      stopAudio();
       const utterance = new SpeechSynthesisUtterance(`${item.headline}. ${item.summary}`);
       utterance.lang = currentLang === "kn" ? "kn-IN" : currentLang === "hi" ? "hi-IN" : "en-IN";
       utterance.rate = speechSpeed;
       utterance.onend = () => stopAudio();
       utterance.onerror = () => stopAudio();
 
-      isSpeaking = true;
-      document.getElementById("listenBtn").textContent = "⏸ Pause";
+      speakingStoryId = item.id;
+      syncAudioButtons();
       window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleHeroAudio() {
+      const item = stories[currentIndex];
+      toggleStoryAudio(item);
     }
 
     switchLang("kn");
