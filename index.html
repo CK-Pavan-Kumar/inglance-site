@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InGlance — India’s News in Kannada, Hindi & English</title>
+  <title>InGlance — India’s News in Kannada & English</title>
   <meta
     name="description"
-    content="InGlance distills verified regional and national reporting into crisp AI news briefs in Kannada, Hindi, and English."
+    content="InGlance distills verified Karnataka and national reporting into crisp AI news briefs in Kannada and English."
   />
   <meta property="og:title" content="InGlance — News at a Glance" />
   <meta
     property="og:description"
-    content="Read crisp AI news briefs in Kannada, Hindi & English. Zero clutter, direct publisher attribution."
+    content="Read crisp news briefs in Kannada & English. Zero clutter, direct publisher attribution."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://inglance.in" />
@@ -24,7 +24,7 @@
     "name": "InGlance",
     "operatingSystem": "Android",
     "applicationCategory": "NewsApplication",
-    "inLanguage": ["kn", "hi", "en"],
+    "inLanguage": ["kn", "en"],
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -47,18 +47,10 @@
       --radius: 20px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Kannada", sans-serif;
       background:
         radial-gradient(circle at 82% 12%, rgba(62, 230, 168, 0.11), transparent 38%),
         radial-gradient(circle at 12% 48%, rgba(62, 230, 168, 0.06), transparent 42%),
@@ -67,695 +59,184 @@
       line-height: 1.6;
       overflow-x: hidden;
     }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Navigation */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: sticky; top: 0; z-index: 40;
       background: rgba(14, 19, 21, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(39, 53, 59, 0.75);
     }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 900;
-      font-size: 1.2rem;
-      letter-spacing: 0.4px;
-    }
-
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.2rem; letter-spacing: 0.4px; }
     .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--mint);
-      color: #092118;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 1rem;
-      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 10px; background: var(--mint);
+      color: #092118; display: grid; place-items: center; font-weight: 900; font-size: 1rem; flex-shrink: 0;
     }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .nav-links a:hover {
-      color: var(--mint);
-    }
-
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--mint); }
     .nav-cta {
-      background: var(--mint);
-      color: #082017;
-      font-weight: 800;
-      font-size: 0.88rem;
-      padding: 10px 18px;
-      border-radius: 999px;
-      transition: transform 0.15s ease;
-      white-space: nowrap;
+      background: var(--mint); color: #082017; font-weight: 800; font-size: 0.88rem;
+      padding: 10px 18px; border-radius: 999px; transition: transform 0.15s ease; white-space: nowrap;
     }
+    .nav-cta:hover { transform: translateY(-1px); }
 
-    .nav-cta:hover {
-      transform: translateY(-1px);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 52px 0 64px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
-      align-items: center;
-    }
-
+    .hero { padding: 52px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
     .pill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--mint-dim);
-      border: 1px solid rgba(62, 230, 168, 0.35);
-      color: var(--mint);
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 18px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: var(--mint-dim); border: 1px solid rgba(62, 230, 168, 0.35);
+      color: var(--mint); font-size: 0.82rem; font-weight: 700; margin-bottom: 18px;
     }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--mint);
-      box-shadow: 0 0 10px var(--mint);
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 4vw, 3.25rem);
-      line-height: 1.14;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 18px;
-    }
-
-    h1 span {
-      color: var(--mint);
-    }
-
-    .hero-sub {
-      font-size: 1.06rem;
-      color: var(--muted);
-      max-width: 560px;
-      margin-bottom: 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+    h1 { font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1.14; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 18px; }
+    h1 span { color: var(--mint); }
+    .hero-sub { font-size: 1.06rem; color: var(--muted); max-width: 560px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--mint);
-      color: #082017;
-      font-weight: 800;
-      font-size: 0.96rem;
-      padding: 14px 24px;
-      border-radius: 14px;
-      border: none;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px; background: var(--mint); color: #082017;
+      font-weight: 800; font-size: 0.96rem; padding: 14px 24px; border-radius: 14px; border: none; cursor: pointer;
     }
-
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.96rem;
-      padding: 14px 22px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; background: var(--surface); color: var(--text);
+      font-weight: 700; font-size: 0.96rem; padding: 14px 22px; border-radius: 14px; border: 1px solid var(--border); cursor: pointer;
     }
+    .btn-secondary:hover { border-color: var(--mint); }
+    .trust-strip { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.85rem; color: var(--muted); }
+    .trust-strip span strong { color: var(--text); }
 
-    .btn-secondary:hover {
-      border-color: var(--mint);
-    }
-
-    .trust-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .trust-strip span strong {
-      color: var(--text);
-    }
-
-    /* Interactive Phone Preview */
     .phone-frame {
-      width: 100%;
-      max-width: 375px;
-      margin: 0 auto;
-      background: #0a0e10;
-      border: 2px solid #2b3a40;
-      border-radius: 34px;
-      padding: 14px;
+      width: 100%; max-width: 375px; margin: 0 auto; background: #0a0e10;
+      border: 2px solid #2b3a40; border-radius: 34px; padding: 14px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
     }
-
     .phone-screen {
-      background: var(--surface);
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      min-height: 540px;
+      background: var(--surface); border-radius: 24px; overflow: hidden;
+      border: 1px solid var(--border); display: flex; flex-direction: column; min-height: 540px;
     }
-
     .lang-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      background: #11171a;
-      border-bottom: 1px solid var(--border);
-      gap: 6px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; background: #11171a; border-bottom: 1px solid var(--border); gap: 6px;
     }
-
-    .lang-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .lang-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
     .lang-tab {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      font-size: 0.8rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer;
     }
-
-    .lang-tab.active {
-      background: var(--mint);
-      color: #082017;
-      border-color: var(--mint);
-    }
-
-    .story-counter {
-      font-size: 0.74rem;
-      color: var(--muted);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .card-hero-img {
-      width: 100%;
-      height: 176px;
-      object-fit: cover;
-      background: #101619;
-      display: block;
-    }
-
+    .lang-tab.active { background: var(--mint); color: #082017; border-color: var(--mint); }
+    .story-counter { font-size: 0.74rem; color: var(--muted); font-weight: 700; white-space: nowrap; }
+    .card-hero-img { width: 100%; height: 176px; object-fit: cover; background: #101619; display: block; }
     .card-fallback-banner {
-      width: 100%;
-      height: 176px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: linear-gradient(135deg, #132220, #161f23);
-      border-bottom: 1px solid var(--border);
+      width: 100%; height: 176px; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 6px; background: linear-gradient(135deg, #132220, #161f23); border-bottom: 1px solid var(--border);
     }
-
-    .card-body {
-      padding: 16px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--mint);
-      margin-bottom: 6px;
-    }
-
-    .card-headline {
-      font-size: 1.04rem;
-      font-weight: 800;
-      line-height: 1.38;
-      margin-bottom: 8px;
-    }
-
-    .card-summary {
-      font-size: 0.86rem;
-      color: var(--muted);
-      line-height: 1.58;
-      white-space: pre-wrap;
-    }
-
+    .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .card-meta { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 800; color: var(--mint); margin-bottom: 6px; }
+    .card-headline { font-size: 1.04rem; font-weight: 800; line-height: 1.38; margin-bottom: 8px; }
+    .card-summary { font-size: 0.86rem; color: var(--muted); line-height: 1.58; white-space: pre-wrap; }
     .card-source-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #101619;
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 700;
-      gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; padding: 10px 12px;
+      border-radius: 12px; background: #101619; border: 1px solid var(--border);
+      font-size: 0.8rem; font-weight: 700; gap: 8px;
     }
-
-    .card-source-link:hover {
-      border-color: var(--mint);
-    }
-
-    .card-nav-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
+    .card-source-link:hover { border-color: var(--mint); }
+    .card-nav-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
     .nav-story-btn {
-      background: #101619;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
+      background: #101619; border: 1px solid var(--border); color: var(--text);
+      border-radius: 999px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
+    .nav-story-btn:hover { border-color: var(--mint); color: var(--mint); }
 
-    .nav-story-btn:hover {
-      border-color: var(--mint);
-      color: var(--mint);
-    }
+    section { padding: 64px 0; border-top: 1px solid rgba(39, 53, 59, 0.55); }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    .section-head-copy { max-width: 640px; }
+    .section-kicker { color: var(--mint); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 900; line-height: 1.2; margin-bottom: 8px; }
+    .section-desc { color: var(--muted); font-size: 0.98rem; }
 
-    /* Sections */
-    section {
-      padding: 64px 0;
-      border-top: 1px solid rgba(39, 53, 59, 0.55);
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 28px;
-    }
-
-    .section-head-copy {
-      max-width: 640px;
-    }
-
-    .section-kicker {
-      color: var(--mint);
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      font-size: clamp(1.6rem, 3vw, 2.25rem);
-      font-weight: 900;
-      line-height: 1.2;
-      margin-bottom: 8px;
-    }
-
-    .section-desc {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    /* Live Feed Controls & Grid */
     .feed-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 22px;
-      padding: 14px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 22px; padding: 14px 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
     }
-
-    .category-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .category-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip-btn {
-      background: #101619;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 7px 13px;
-      border-radius: 999px;
-      cursor: pointer;
+      background: #101619; border: 1px solid var(--border); color: var(--muted);
+      font-size: 0.8rem; font-weight: 700; padding: 7px 13px; border-radius: 999px; cursor: pointer;
     }
+    .chip-btn.active { background: var(--mint-dim); border-color: var(--mint); color: var(--mint); }
+    .feed-status { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
 
-    .chip-btn.active {
-      background: var(--mint-dim);
-      border-color: var(--mint);
-      color: var(--mint);
-    }
-
-    .feed-status {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .news-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .news-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.15s ease, transform 0.15s ease;
     }
-
-    .news-card:hover {
-      border-color: rgba(62, 230, 168, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .news-thumb {
-      width: 100%;
-      height: 186px;
-      object-fit: cover;
-      background: #101619;
-      display: block;
-    }
-
+    .news-card:hover { border-color: rgba(62, 230, 168, 0.45); transform: translateY(-2px); }
+    .news-thumb { width: 100%; height: 186px; object-fit: cover; background: #101619; display: block; }
     .news-thumb-fallback {
-      width: 100%;
-      height: 186px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #132220, #161f23);
-      color: var(--mint);
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      font-size: 0.9rem;
+      width: 100%; height: 186px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #132220, #161f23); color: var(--mint); font-weight: 900; letter-spacing: 0.12em; font-size: 0.9rem;
     }
-
-    .news-card-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .news-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--mint);
-    }
-
-    .news-time {
-      color: var(--muted);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .news-headline {
-      font-size: 1.08rem;
-      font-weight: 800;
-      line-height: 1.4;
-      color: var(--text);
-    }
-
-    .news-summary {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.62;
-      white-space: pre-wrap;
-      flex: 1;
-    }
-
-    .news-card-footer {
-      padding: 12px 18px 16px;
-      border-top: 1px solid var(--border);
-      background: rgba(11, 15, 17, 0.35);
-    }
-
+    .news-card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .news-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.76rem; font-weight: 800; color: var(--mint); }
+    .news-time { color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .news-headline { font-size: 1.08rem; font-weight: 800; line-height: 1.4; color: var(--text); }
+    .news-summary { font-size: 0.9rem; color: var(--muted); line-height: 1.62; white-space: pre-wrap; flex: 1; }
+    .news-card-footer { padding: 12px 18px 16px; border-top: 1px solid var(--border); background: rgba(11, 15, 17, 0.35); }
     .news-source-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      width: 100%;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #101619;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+      font-size: 0.84rem; font-weight: 700; color: var(--text); padding: 10px 14px;
+      border-radius: 12px; border: 1px solid var(--border); background: #101619;
     }
-
-    .news-source-banner:hover {
-      border-color: var(--mint);
-    }
-
-    .news-source-banner strong {
-      color: var(--mint);
-      font-weight: 800;
-    }
-
-    .feed-footer-actions {
-      display: flex;
-      justify-content: center;
-      margin-top: 28px;
-    }
-
+    .news-source-banner:hover { border-color: var(--mint); }
+    .news-source-banner strong { color: var(--mint); font-weight: 800; }
+    .feed-footer-actions { display: flex; justify-content: center; margin-top: 28px; }
     .empty-feed {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 44px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--muted);
+      grid-column: 1 / -1; text-align: center; padding: 44px 20px;
+      background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted);
     }
 
-    /* Features */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
     .feature-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--mint-dim);
-      color: var(--mint);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 1.1rem;
-      margin-bottom: 16px;
+      width: 42px; height: 42px; border-radius: 12px; background: var(--mint-dim);
+      color: var(--mint); display: grid; place-items: center; font-weight: 900; font-size: 1.1rem; margin-bottom: 16px;
     }
+    .feature-card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 8px; }
+    .feature-card p { font-size: 0.9rem; color: var(--muted); }
 
-    .feature-card h3 {
-      font-size: 1.08rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .feature-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* Download & QR Box */
     .download-card {
       background: linear-gradient(135deg, #142220 0%, #151d20 60%);
-      border: 1px solid rgba(62, 230, 168, 0.35);
-      border-radius: 26px;
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 28px;
-      align-items: center;
+      border: 1px solid rgba(62, 230, 168, 0.35); border-radius: 26px; padding: 36px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center;
     }
-
     .qr-panel {
-      background: #0d1214;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      text-align: center;
-      max-width: 240px;
-      margin-left: auto;
+      background: #0d1214; border: 1px solid var(--border); border-radius: 20px;
+      padding: 20px; text-align: center; max-width: 240px; margin-left: auto;
     }
+    .qr-panel img { width: 156px; height: 156px; border-radius: 12px; background: #fff; padding: 8px; margin-bottom: 10px; }
+    .qr-panel p { font-size: 0.78rem; color: var(--muted); }
 
-    .qr-panel img {
-      width: 156px;
-      height: 156px;
-      border-radius: 12px;
-      background: #fff;
-      padding: 8px;
-      margin-bottom: 10px;
-    }
-
-    .qr-panel p {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    /* Footer & Mobile Sticky Banner */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 34px 0 90px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .footer-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    .footer-links a:hover {
-      color: var(--mint);
-    }
+    footer { border-top: 1px solid var(--border); padding: 34px 0 90px; font-size: 0.86rem; color: var(--muted); }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--mint); }
 
     .mobile-sticky-bar {
-      display: none;
-      position: fixed;
-      bottom: 14px;
-      left: 14px;
-      right: 14px;
-      z-index: 50;
-      background: #141c1f;
-      border: 1px solid rgba(62, 230, 168, 0.45);
-      border-radius: 16px;
-      padding: 11px 14px;
-      align-items: center;
-      justify-content: space-between;
+      display: none; position: fixed; bottom: 14px; left: 14px; right: 14px; z-index: 50;
+      background: #141c1f; border: 1px solid rgba(62, 230, 168, 0.45); border-radius: 16px;
+      padding: 11px 14px; align-items: center; justify-content: space-between;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
     }
 
-    @media (max-width: 1020px) {
-      .news-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
+    @media (max-width: 1020px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 900px) {
-      .hero-grid,
-      .features-grid,
-      .news-grid,
-      .download-card {
-        grid-template-columns: 1fr;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .qr-panel {
-        margin: 0 auto;
-      }
-
-      .mobile-sticky-bar {
-        display: flex;
-      }
+      .hero-grid, .features-grid, .news-grid, .download-card { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .qr-panel { margin: 0 auto; }
+      .mobile-sticky-bar { display: flex; }
     }
   </style>
 </head>
@@ -783,11 +264,11 @@
         <div>
           <div class="pill-tag">
             <span class="dot"></span>
-            <span>ಕನ್ನಡ · हिन्दी · English — Crisp News Briefs</span>
+            <span>ಕನ್ನಡ · English — Crisp News Briefs</span>
           </div>
-          <h1>India’s News, Ready to <span>Read in Seconds</span>.</h1>
+          <h1>Karnataka & India’s News, <span>Read in Seconds</span>.</h1>
           <p class="hero-sub">
-            InGlance distills verified regional and national reporting into crisp AI news briefs across Kannada, Hindi, and English. Zero clutter, zero paywalls, direct publisher attribution.
+            InGlance distills verified regional and national reporting into crisp AI news briefs in Kannada and English. Zero clutter, zero paywalls, direct publisher attribution.
           </p>
           <div class="hero-actions">
             <a
@@ -799,12 +280,10 @@
             >
               Get it on Google Play
             </a>
-            <a href="#live-feed" class="btn-secondary">
-              Read Live News
-            </a>
+            <a href="#live-feed" class="btn-secondary">Read Live News</a>
           </div>
           <div class="trust-strip">
-            <span><strong>3 Languages</strong> Native Feeds</span>
+            <span><strong>2 Languages</strong> Native KN & EN</span>
             <span><strong>Full Briefs</strong> Unclipped Cards</span>
             <span><strong>100% Free</strong> Direct Source Links</span>
           </div>
@@ -816,7 +295,6 @@
               <div class="lang-bar">
                 <div class="lang-tabs">
                   <button class="lang-tab active" data-lang="kn" onclick="switchLang('kn')">ಕನ್ನಡ</button>
-                  <button class="lang-tab" data-lang="hi" onclick="switchLang('hi')">हिन्दी</button>
                   <button class="lang-tab" data-lang="en" onclick="switchLang('en')">English</button>
                 </div>
                 <span class="story-counter" id="storyCounter">1 / 1</span>
@@ -832,7 +310,7 @@
                   </div>
                   <h3 class="card-headline" id="cardHeadline">Loading live news brief...</h3>
                   <p class="card-summary" id="cardSummary">
-                    Fetching verified regional and national updates from InGlance.
+                    Fetching verified Karnataka and national updates from InGlance.
                   </p>
                 </div>
 
@@ -860,7 +338,6 @@
       </div>
     </section>
 
-    <!-- Full Web News Feed -->
     <section id="live-feed">
       <div class="container">
         <div class="section-head">
@@ -873,7 +350,6 @@
           </div>
           <div class="lang-tabs" aria-label="Feed language switcher">
             <button class="lang-tab active" data-lang="kn" onclick="switchLang('kn')">ಕನ್ನಡ</button>
-            <button class="lang-tab" data-lang="hi" onclick="switchLang('hi')">हिन्दी</button>
             <button class="lang-tab" data-lang="en" onclick="switchLang('en')">English</button>
           </div>
         </div>
@@ -910,8 +386,8 @@
       <div class="container">
         <div class="section-head">
           <div class="section-head-copy">
-            <div class="section-kicker">Built for Indian Readers</div>
-            <h2>Designed for Commutes, Tea Breaks & Multilingual Clarity</h2>
+            <div class="section-kicker">Built for Readers</div>
+            <h2>Designed for Commutes, Tea Breaks & Fast Clarity</h2>
             <p class="section-desc">
               Unlike generic news portals or infinite scroll feeds, InGlance keeps you updated without demanding screen time.
             </p>
@@ -929,9 +405,9 @@
 
           <div class="feature-card">
             <div class="feature-icon">🌐</div>
-            <h3>True Native Feeds</h3>
+            <h3>Focused KN & EN Feeds</h3>
             <p>
-              Switch between Karnataka, national Hindi, and English editions anytime—with native regional reporting rather than awkward machine translations.
+              Switch between Karnataka Kannada and national English editions anytime—with natural regional reporting instead of awkward filler.
             </p>
           </div>
 
@@ -1005,7 +481,7 @@
   <div class="mobile-sticky-bar">
     <div>
       <div style="font-weight:800;font-size:0.88rem;">InGlance App</div>
-      <div style="font-size:0.74rem;color:var(--muted);">Kannada · Hindi · English</div>
+      <div style="font-size:0.74rem;color:var(--muted);">Kannada · English</div>
     </div>
     <a
       href="https://play.google.com/store/apps/details?id=in.inglance.app"
@@ -1024,20 +500,8 @@
         {
           id: "fallback-kn-1",
           category: "KARNATAKA",
-          headline: "ಕನ್ನಡ, ಹಿಂದಿ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ತಾಜಾ ಸುದ್ದಿಗಳನ್ನು ಓದಿ",
+          headline: "ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ತಾಜಾ ಸುದ್ದಿಗಳನ್ನು ಒಂದೇ ನೋಟದಲ್ಲಿ ಓದಿ",
           summary: "InGlance ನಿಮಗೆ ಕರ್ನಾಟಕ ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ಸುದ್ದಿಗಳನ್ನು ಸಂಕ್ಷಿಪ್ತ ರೂಪದಲ್ಲಿ ನೀಡುತ್ತದೆ. ಪ್ರತಿ ಕಾರ್ಡ್‌ನಲ್ಲಿ ಮೂಲ ಸುದ್ದಿ ತಾಣಕ್ಕೆ ನೇರ ಲಿಂಕ್ ಲಭ್ಯವಿದೆ.",
-          sourceName: "InGlance",
-          articleUrl: "https://inglance.in",
-          imageUrl: "",
-          publishedAt: Date.now()
-        }
-      ],
-      hi: [
-        {
-          id: "fallback-hi-1",
-          category: "GENERAL",
-          headline: "कन्नड़, हिंदी और अंग्रेज़ी में ताज़ा खबरें पढ़ें",
-          summary: "InGlance आपको देश और राज्यों की प्रमुख खबरें संक्षिप्त रूप में देता है। हर कार्ड में मूल स्रोत तक जाने का सीधा लिंक है।",
           sourceName: "InGlance",
           articleUrl: "https://inglance.in",
           imageUrl: "",
@@ -1048,7 +512,7 @@
         {
           id: "fallback-en-1",
           category: "TECHNOLOGY",
-          headline: "Read India’s Top News Briefs in Seconds",
+          headline: "Read Karnataka & India’s Top News Briefs in Seconds",
           summary: "InGlance distills verified reporting across Politics, Business, Tech, Cinema, and Sports with direct links to original publishers.",
           sourceName: "InGlance",
           articleUrl: "https://inglance.in",
@@ -1074,16 +538,10 @@
 
     function resolveSourceLabel(item) {
       const cleaned = String(item?.sourceName || "").trim();
-      if (cleaned && cleaned.toLowerCase() !== "inglance") {
-        return cleaned;
-      }
+      if (cleaned && cleaned.toLowerCase() !== "inglance") return cleaned;
       const url = safeUrl(item?.articleUrl);
       if (url) {
-        try {
-          return new URL(url).hostname.replace(/^www\./i, "");
-        } catch {
-          // Ignore malformed URL
-        }
+        try { return new URL(url).hostname.replace(/^www\./i, ""); } catch {}
       }
       return "Original Publisher";
     }
@@ -1105,14 +563,11 @@
       document.getElementById("cardHeadline").textContent = item.headline;
       document.getElementById("cardSummary").textContent = item.summary;
       document.getElementById("cardPublisher").textContent = publisher;
-
-      const sourceLink = document.getElementById("cardSourceLink");
-      sourceLink.href = safeUrl(item.articleUrl) || "https://inglance.in";
+      document.getElementById("cardSourceLink").href = safeUrl(item.articleUrl) || "https://inglance.in";
 
       const mediaHost = document.getElementById("heroMedia");
       mediaHost.innerHTML = "";
       const imgUrl = safeUrl(item.imageUrl);
-
       if (imgUrl) {
         const img = document.createElement("img");
         img.className = "card-hero-img";
@@ -1130,19 +585,14 @@
 
     function renderFeedGrid(append = false) {
       const grid = document.getElementById("newsGrid");
-      if (!append) {
-        grid.innerHTML = "";
-      }
-
+      if (!append) grid.innerHTML = "";
       if (!stories.length) {
         grid.innerHTML = `<div class="empty-feed">No stories available for this category right now.</div>`;
         return;
       }
 
       const startIdx = append ? grid.children.length : 0;
-      const sliceToRender = stories.slice(startIdx);
-
-      sliceToRender.forEach((item) => {
+      stories.slice(startIdx).forEach((item) => {
         const card = document.createElement("article");
         card.className = "news-card";
 
@@ -1170,8 +620,8 @@
 
         const body = document.createElement("div");
         body.className = "news-card-body";
-
         const publisher = resolveSourceLabel(item);
+
         const meta = document.createElement("div");
         meta.className = "news-meta";
         const catSpan = document.createElement("span");
@@ -1193,7 +643,6 @@
 
         const footer = document.createElement("div");
         footer.className = "news-card-footer";
-
         const sourceLink = document.createElement("a");
         sourceLink.className = "news-source-banner";
         sourceLink.href = safeUrl(item.articleUrl) || "https://inglance.in";
@@ -1216,23 +665,16 @@
         grid.appendChild(card);
       });
 
-      const loadMoreBtn = document.getElementById("loadMoreBtn");
-      loadMoreBtn.style.display = hasMore ? "inline-flex" : "none";
+      document.getElementById("loadMoreBtn").style.display = hasMore ? "inline-flex" : "none";
     }
 
     async function fetchFeed({ append = false } = {}) {
       if (isLoadingFeed) return;
       isLoadingFeed = true;
-
       const statusEl = document.getElementById("feedStatus");
       statusEl.textContent = append ? "Loading more stories..." : "Syncing live briefs...";
 
-      const params = new URLSearchParams({
-        lang: currentLang,
-        category: currentCategory,
-        limit: "12"
-      });
-
+      const params = new URLSearchParams({ lang: currentLang, category: currentCategory, limit: "12" });
       if (append && nextCursor?.beforeTs && nextCursor?.beforeId) {
         params.set("beforeTs", String(nextCursor.beforeTs));
         params.set("beforeId", String(nextCursor.beforeId));
@@ -1246,8 +688,7 @@
 
         if (append) {
           const existingIds = new Set(stories.map((s) => s.id));
-          const deduped = incoming.filter((s) => !existingIds.has(s.id));
-          stories = [...stories, ...deduped];
+          stories = [...stories, ...incoming.filter((s) => !existingIds.has(s.id))];
         } else {
           stories = incoming.length > 0 ? incoming : FALLBACK_STORIES[currentLang];
           currentIndex = 0;
@@ -1256,7 +697,6 @@
         nextCursor = data.nextCursor || null;
         hasMore = Boolean(data.hasMore && nextCursor);
         statusEl.textContent = `${stories.length} ${currentLang.toUpperCase()} briefs · ${currentCategory}`;
-
         renderHeroStory();
         renderFeedGrid(append);
       } catch {
@@ -1277,11 +717,9 @@
       currentIndex = 0;
       nextCursor = null;
       hasMore = false;
-
       document.querySelectorAll(".lang-tab").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === lang);
       });
-
       await fetchFeed({ append: false });
     }
 
@@ -1289,27 +727,15 @@
       currentCategory = category;
       nextCursor = null;
       hasMore = false;
-
       document.querySelectorAll(".chip-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.category === category);
       });
-
       await fetchFeed({ append: false });
     }
 
-    async function loadMoreStories() {
-      await fetchFeed({ append: true });
-    }
-
-    function nextStory() {
-      currentIndex = (currentIndex + 1) % stories.length;
-      renderHeroStory();
-    }
-
-    function prevStory() {
-      currentIndex = (currentIndex - 1 + stories.length) % stories.length;
-      renderHeroStory();
-    }
+    async function loadMoreStories() { await fetchFeed({ append: true }); }
+    function nextStory() { currentIndex = (currentIndex + 1) % stories.length; renderHeroStory(); }
+    function prevStory() { currentIndex = (currentIndex - 1 + stories.length) % stories.length; renderHeroStory(); }
 
     switchLang("kn");
   </script>
